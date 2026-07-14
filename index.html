@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josh Architecture & Builders — Homes That Hold the Light</title>
+<meta name="description" content="Design-led private residences, engineered to the millimetre. Josh Architecture & Builders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS — a palette of materials, not colors ============ */
+:root{
+  --plaster:#EFEBE2;      /* lime-washed wall */
+  --bone:#F6F3EC;         /* soft white */
+  --travertine:#DED6C6;   /* honed stone */
+  --concrete:#A9A296;     /* board-formed */
+  --walnut:#5A4230;       /* oiled timber */
+  --char:#191712;         /* dusk charcoal */
+  --ink:#0E0D0A;          /* matte black */
+  --sun:#C79A63;          /* late afternoon */
+  --line:color-mix(in srgb,var(--text) 16%,transparent);
+  --line-lt:rgba(246,243,236,.16);
+  --text:#1C1B16;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Instrument Sans",-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+[data-theme="dark"]{
+  --plaster:#15130E; --bone:#1A1712; --travertine:#211D15;
+  --concrete:#8A8172; --walnut:#C79A63;
+  --char:#0F0E0B; --ink:#0A0908;
+  --text:#EAE4D6;
+}
+html{transition:background .5s}
+body,.section,.packages,.projects,.philosophy,.services,.process,.voices,.awards,.team,.faq{
+  transition:background-color .6s var(--ease),color .6s var(--ease)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html.lenis{height:auto;scroll-behavior:auto}
+.lenis.lenis-smooth{scroll-behavior:auto}
+body{
+  background:var(--plaster);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--walnut);color:var(--bone)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:none;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--walnut);outline-offset:4px}
+
+/* ============ FILM GRAIN ============ */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:200;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 7s steps(8) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+
+/* ============ CURSOR ============ */
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:300;border-radius:50%;
+  transform:translate(-50%,-50%);will-change:transform}
+.cur-dot{width:5px;height:5px;background:var(--text)}
+.cur-ring{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--text) 35%,transparent);
+  display:flex;align-items:center;justify-content:center;
+  transition:width .45s var(--ease),height .45s var(--ease),background .45s var(--ease),border-color .45s}
+.cur-ring span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--bone);opacity:0;transition:opacity .3s}
+.cur-ring.is-view{width:84px;height:84px;background:var(--char);border-color:var(--char)}
+.cur-ring.is-view span{opacity:1}
+.cur-ring.is-dark{border-color:rgba(246,243,236,.4)}
+.cur-dot.is-dark{background:var(--bone)}
+@media (hover:none){.cur-dot,.cur-ring{display:none}}
+
+/* ============ LOADER ============ */
+.loader{position:fixed;inset:0;z-index:400;background:var(--ink);color:var(--bone);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.loader-mark{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:.02em;
+  overflow:hidden}
+.loader-mark span{display:inline-block;transform:translateY(110%)}
+.loader-datum{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--concrete)}
+.loader-line{width:min(320px,60vw);height:1px;background:rgba(246,243,236,.14);position:relative}
+.loader-line i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--sun)}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+  padding:1.6rem clamp(1.2rem,4vw,3.2rem);mix-blend-mode:difference;color:var(--bone)}
+.nav-mark{font-family:var(--serif);font-size:1.15rem;letter-spacing:.03em}
+.nav-mark em{font-style:italic;font-weight:300}
+.nav-links{display:flex;gap:2.2rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
+.nav-links a{position:relative;padding:.3rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ============ SHARED ============ */
+.section{position:relative;padding:clamp(6rem,12vh,10rem) clamp(1.2rem,5vw,4rem)}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--walnut);
+  display:flex;align-items:center;gap:.9rem;margin-bottom:2.2rem}
+.eyebrow::before{content:"";width:2.4rem;height:1px;background:var(--walnut)}
+.dark .eyebrow{color:var(--sun)}.dark .eyebrow::before{background:var(--sun)}
+.h-display{font-family:var(--serif);font-weight:300;line-height:1.04;letter-spacing:-.01em;
+  font-size:clamp(2.3rem,5.6vw,4.8rem)}
+.h-display em{font-style:italic;font-weight:400;color:var(--walnut)}
+.dark .h-display em{color:var(--sun)}
+.reveal-line{overflow:hidden;display:block}
+.reveal-line>span{display:block;will-change:transform}
+.dim{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--concrete);text-transform:uppercase}
+.dark{background:var(--char);color:var(--bone)}
+.hairline{border-top:1px solid var(--line)}
+.dark .hairline{border-color:var(--line-lt)}
+
+/* mask-reveal media frames */
+.frame{position:relative;overflow:hidden;clip-path:inset(0 0 100% 0)}
+.frame .comp{will-change:transform}
+.frame-label{position:absolute;left:1rem;bottom:1rem;z-index:3;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.2em;color:rgba(246,243,236,.85);text-transform:uppercase;
+  display:flex;gap:.6rem;align-items:center}
+.frame-label::before{content:"";width:1.6rem;height:1px;background:rgba(246,243,236,.6)}
+
+/* ============ ARCHITECTURAL LIGHT COMPOSITIONS (CSS photography) ============ */
+.comp{position:relative;width:100%;height:100%;overflow:hidden}
+.comp::after{content:"";position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.08;mix-blend-mode:overlay;pointer-events:none}
+/* light shaft in a concrete atrium */
+.comp-shaft{background:linear-gradient(180deg,#2A261F 0%,#1B1813 60%,#12100C 100%)}
+.comp-shaft::before{content:"";position:absolute;top:-10%;left:32%;width:22%;height:130%;
+  background:linear-gradient(180deg,rgba(240,214,170,.85),rgba(214,178,128,.28) 55%,transparent);
+  transform:skewX(-9deg);filter:blur(2px)}
+.comp-shaft .plane{position:absolute;right:0;top:0;width:34%;height:100%;
+  background:linear-gradient(270deg,#3A342A,#26221B);box-shadow:-30px 0 60px rgba(0,0,0,.5)}
+/* courtyard — horizontal stone planes, evening sun from right */
+.comp-court{background:linear-gradient(200deg,#E9E0CF 0%,#D8CDB8 45%,#B8AC97 100%)}
+.comp-court::before{content:"";position:absolute;left:0;right:0;top:56%;height:44%;
+  background:linear-gradient(180deg,#8E8574,#6E6657);box-shadow:0 -18px 40px rgba(0,0,0,.18)}
+.comp-court .plane{position:absolute;left:8%;top:30%;width:52%;height:26%;
+  background:linear-gradient(90deg,#CDC2AC,#EDE2CB 80%);box-shadow:16px 24px 50px rgba(60,50,35,.35)}
+.comp-court .plane+.plane{left:auto;right:0;top:12%;width:26%;height:74%;
+  background:linear-gradient(90deg,#F2E7CF,#D9C7A5);box-shadow:-20px 0 60px rgba(60,50,35,.25)}
+/* louvered facade — walnut fins */
+.comp-louver{background:linear-gradient(160deg,#231D16,#181410)}
+.comp-louver::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,#4E3A28 0 14px,#6B4E35 14px 20px,#120E0A 20px 42px);
+  opacity:.95}
+.comp-louver::after{background:none;content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,rgba(255,222,168,.35),transparent 55%)}
+/* dusk pool — reflective plane */
+.comp-pool{background:linear-gradient(180deg,#C9B79B 0%,#8C7A63 42%,#20231F 42.5%,#0E100D 100%)}
+.comp-pool::before{content:"";position:absolute;left:12%;top:8%;width:40%;height:34%;
+  background:linear-gradient(90deg,#F4E6C8,#D9C29A);box-shadow:0 30px 80px rgba(30,25,15,.4)}
+.comp-pool::after{background:none;content:"";position:absolute;left:12%;top:43%;width:40%;height:30%;
+  background:linear-gradient(180deg,rgba(244,230,200,.30),transparent);filter:blur(3px);transform:scaleY(-1)}
+/* stair of light */
+.comp-stair{background:linear-gradient(200deg,#EDE6D8,#CFC5B0)}
+.comp-stair::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(45deg,#B3A78F 0 12%,transparent 12%) 0 0/100% 100%,
+  repeating-linear-gradient(-45deg,rgba(60,50,35,.16) 0 2px,transparent 2px 64px)}
+.comp-stair .plane{position:absolute;right:-6%;bottom:-6%;width:64%;height:76%;
+  background:conic-gradient(from 210deg at 30% 20%,#F6EDD9,#C9BBA0 30%,#8F836C 60%,#6E6350)}
+/* marble slab close-up */
+.comp-marble{background:
+  radial-gradient(120% 90% at 20% 10%,rgba(255,255,255,.85),transparent 50%),
+  linear-gradient(135deg,#EDE9E0,#CFC9BC)}
+.comp-marble::before{content:"";position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(112deg,transparent 0 38px,rgba(90,66,48,.14) 38px 39px,transparent 39px 90px),
+  repeating-linear-gradient(98deg,transparent 0 64px,color-mix(in srgb,var(--text) 10%,transparent) 64px 65px,transparent 65px 160px)}
+</style>
+<style>
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;background:var(--ink);color:var(--bone);
+  display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  padding:0 clamp(1.2rem,5vw,4rem) clamp(2.4rem,6vh,4.5rem)}
+.hero-light{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(56vw 56vw at var(--mx,68%) var(--my,30%),rgba(199,154,99,.20),transparent 62%);
+  transition:background .2s linear}
+.hero-arch{position:absolute;inset:0;z-index:0}
+.hero-arch .slab{position:absolute;will-change:transform}
+.slab-a{right:-4%;top:-8%;width:38%;height:120%;background:linear-gradient(255deg,#26221B,#151310 70%);
+  box-shadow:-40px 0 120px rgba(0,0,0,.55)}
+.slab-b{right:26%;top:-10%;width:16%;height:80%;background:linear-gradient(180deg,rgba(240,214,170,.5),rgba(214,178,128,.10) 70%,transparent);
+  transform:skewX(-8deg);filter:blur(1px)}
+.slab-c{left:-6%;bottom:-12%;width:44%;height:44%;background:linear-gradient(90deg,#1E1A14,#2B261D);
+  box-shadow:0 -30px 90px rgba(0,0,0,.5)}
+.hero-horizon{position:absolute;left:0;right:0;top:0;bottom:38%;border-bottom:1px solid rgba(246,243,236,.08)}
+.hero-content{position:relative;z-index:2;max-width:1400px}
+.hero-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--concrete);margin-bottom:1.8rem;display:flex;gap:1rem;flex-wrap:wrap}
+.hero h1{font-family:var(--serif);font-weight:300;letter-spacing:-.015em;line-height:.98;
+  font-size:clamp(3.2rem,10.5vw,9.5rem)}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--sun)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-top:3rem;flex-wrap:wrap}
+.hero-sub{max-width:34ch;color:rgba(246,243,236,.62);font-size:.95rem;line-height:1.7}
+.hero-scroll{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--concrete);
+  display:flex;align-items:center;gap:.8rem;text-transform:uppercase}
+.hero-scroll i{display:block;width:1px;height:3.4rem;background:linear-gradient(180deg,var(--concrete),transparent);
+  animation:drop 2.6s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}
+  56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* magnetic button */
+.btn{position:relative;display:inline-flex;align-items:center;gap:1rem;padding:1.05rem 2rem;
+  border:1px solid rgba(246,243,236,.28);border-radius:999px;font-family:var(--mono);
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);
+  overflow:hidden;will-change:transform;transition:color .5s var(--ease),border-color .5s}
+.btn::before{content:"";position:absolute;inset:0;background:#F1EDE4;border-radius:inherit;
+  transform:translateY(102%);transition:transform .55s var(--ease)}
+.btn:hover::before{transform:translateY(0)}
+.btn:hover{color:#12100C}
+.btn span{position:relative;z-index:1}
+.btn-dark{border-color:color-mix(in srgb,var(--text) 30%,transparent);color:var(--text)}
+.btn-dark::before{background:var(--text)}
+.btn-dark:hover{color:var(--plaster)}
+
+/* blueprint grid + elevation line-art */
+.hero-grid{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(246,243,236,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(246,243,236,.045) 1px,transparent 1px);background-size:92px 92px}
+.hero-blueprint{position:absolute;right:2%;bottom:6%;width:min(56vw,820px);color:rgba(246,243,236,.62);
+  pointer-events:none;z-index:1}
+.hero-blueprint svg{width:100%;height:auto;display:block;overflow:visible}
+.hero-blueprint .bp{fill:none;stroke:currentColor;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.hero-blueprint .bp-sun{stroke:var(--sun)}
+.hero-blueprint text{font-family:var(--mono);font-size:10px;letter-spacing:.16em;fill:rgba(246,243,236,.55)}
+@media(max-width:860px){.hero-blueprint{width:92vw;right:0;bottom:24%;opacity:.5}}
+/* theme toggle */
+.theme-btn{width:36px;height:36px;border-radius:50%;border:1px solid currentColor;
+  display:inline-flex;align-items:center;justify-content:center;margin-left:1.4rem;
+  transition:transform .6s var(--ease)}
+.theme-btn:hover{transform:rotate(180deg)}
+.theme-btn i{width:14px;height:14px;border-radius:50%;position:relative;overflow:hidden;
+  border:1px solid currentColor;display:block}
+.theme-btn i::before{content:"";position:absolute;top:0;left:0;width:50%;height:100%;background:currentColor}
+/* package storey icons */
+.pkg-icon{width:46px;height:46px;color:var(--walnut)}
+.pkg-icon svg{width:100%;height:100%;display:block}
+.pkg-icon .bp{fill:none;stroke:currentColor;stroke-width:1.4}
+
+/* ============ PHILOSOPHY ============ */
+.philosophy{background:var(--plaster)}
+.phil-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(2rem,6vw,6rem);
+  max-width:1400px;margin:0 auto}
+.phil-side{display:flex;flex-direction:column;gap:3rem}
+.phil-statement{font-family:var(--serif);font-weight:300;line-height:1.28;
+  font-size:clamp(1.5rem,3vw,2.5rem);letter-spacing:-.005em}
+.phil-statement .dimword{color:var(--concrete);transition:color .8s var(--ease)}
+.phil-statement .dimword.lit{color:var(--text)}
+.phil-statement em{font-style:italic;color:var(--walnut)}
+.phil-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:4rem;max-width:1400px;
+  margin-left:auto;margin-right:auto;border-top:1px solid var(--line);padding-top:2.4rem}
+.fact-num{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,4vw,3.4rem);line-height:1}
+.fact-num sup{font-size:.4em;color:var(--walnut)}
+.fact-label{margin-top:.6rem}
+@media(max-width:860px){.phil-grid{grid-template-columns:1fr}.phil-facts{grid-template-columns:1fr;gap:2rem}}
+
+/* ============ SIGNATURE PROJECTS ============ */
+.projects{background:var(--bone)}
+.projects-head{max-width:1400px;margin:0 auto 4rem}
+.project{display:grid;grid-template-columns:repeat(12,1fr);gap:1.2rem;max-width:1400px;margin:0 auto;
+  padding:clamp(3rem,7vh,5.5rem) 0;border-top:1px solid var(--line);align-items:end}
+.project .frame{grid-column:1/9;aspect-ratio:16/10}
+.project:nth-of-type(even) .frame{grid-column:5/13;order:2}
+.project-meta{grid-column:9/13;padding-left:clamp(0rem,2vw,1.6rem)}
+.project:nth-of-type(even) .project-meta{grid-column:1/5;order:1;padding-left:0;padding-right:1.6rem}
+.project-idx{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--concrete)}
+.project h3{font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.1;margin:.8rem 0 1rem}
+.project p{color:color-mix(in srgb,var(--text) 62%,transparent);font-size:.93rem;max-width:36ch}
+.project-specs{margin-top:1.8rem;display:flex;flex-direction:column;gap:.55rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.spec{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase}
+.spec b{font-weight:500;color:var(--walnut)}
+.project .frame:hover .comp{transform:scale(1.04)}
+.project .comp{transition:transform 1.4s var(--ease)}
+@media(max-width:860px){
+  .project,.project:nth-of-type(even){display:flex;flex-direction:column;align-items:stretch}
+  .project .frame{order:0;aspect-ratio:4/3}.project-meta{order:1;padding:0}}
+
+/* ============ HORIZONTAL EXPLORER ============ */
+.explorer{background:var(--char);color:var(--bone);overflow:hidden}
+.explorer-inner{padding:clamp(5rem,10vh,8rem) 0 0}
+.explorer-head{padding:0 clamp(1.2rem,5vw,4rem);max-width:1400px;margin:0 auto 3rem}
+.track-wrap{position:relative}
+.track{display:flex;gap:clamp(1.2rem,3vw,2.4rem);padding:0 clamp(1.2rem,5vw,4rem) clamp(5rem,10vh,8rem);
+  will-change:transform;width:max-content}
+.panel{width:min(72vw,640px);flex-shrink:0}
+.panel .frame{aspect-ratio:4/3;clip-path:none}
+.panel-info{display:flex;justify-content:space-between;align-items:baseline;margin-top:1.1rem;gap:1rem}
+.panel-info h4{font-family:var(--serif);font-weight:300;font-size:1.35rem}
+.panel-info .dim{color:rgba(246,243,236,.5)}
+.explorer-progress{height:1px;background:rgba(246,243,236,.14);margin:0 clamp(1.2rem,5vw,4rem);position:relative;top:-3rem}
+.explorer-progress i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--sun)}
+
+/* ============ SERVICES ============ */
+.services{background:var(--plaster)}
+.svc-list{max-width:1400px;margin:0 auto}
+.svc{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2rem;
+  padding:2.2rem 0;border-top:1px solid var(--line);position:relative;transition:padding-left .6s var(--ease)}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc-name{font-family:var(--serif);font-weight:300;font-size:clamp(1.4rem,2.8vw,2.2rem)}
+.svc-desc{color:color-mix(in srgb,var(--text) 55%,transparent);font-size:.9rem;max-width:44ch;justify-self:end;text-align:right}
+.svc-chip{width:52px;height:52px;border:1px solid var(--line);overflow:hidden;flex-shrink:0;
+  transition:transform .6s var(--ease)}
+.svc:hover .svc-chip{transform:rotate(-6deg) scale(1.12)}
+.svc:hover{padding-left:1rem}
+.chip-trav{background:linear-gradient(135deg,#E7DECA,#CBBFA4)}
+.chip-conc{background:linear-gradient(135deg,#B5AEA1,#8B8577)}
+.chip-waln{background:repeating-linear-gradient(100deg,#5A4230 0 6px,#6E5238 6px 9px)}
+.chip-marb{background:linear-gradient(135deg,#F0ECE3,#D2CCBF)}
+.chip-char{background:linear-gradient(135deg,#2A261F,#14120E)}
+@media(max-width:760px){.svc{grid-template-columns:auto 1fr}.svc-desc{display:none}}
+
+/* ============ PROCESS ============ */
+.process{background:var(--bone)}
+.proc-grid{max-width:1000px;margin:0 auto;position:relative;padding-left:clamp(2.4rem,6vw,4rem)}
+.proc-datum{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
+.proc-datum i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--walnut)}
+.step{position:relative;padding:2.6rem 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:none}
+.step::before{content:"";position:absolute;left:calc(-1 * clamp(2.4rem,6vw,4rem));top:3.4rem;
+  width:9px;height:9px;background:var(--bone);border:1px solid var(--walnut);border-radius:50%;transform:translateX(-4px)}
+.step-level{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--concrete)}
+.step h4{font-family:var(--serif);font-weight:300;font-size:clamp(1.4rem,2.6vw,2rem);margin:.5rem 0 .6rem}
+.step p{color:color-mix(in srgb,var(--text) 60%,transparent);font-size:.93rem;max-width:56ch}
+
+/* ============ QUOTE / TESTIMONIALS ============ */
+.voices{background:var(--travertine)}
+.quote-big{max-width:1100px;margin:0 auto;font-family:var(--serif);font-weight:300;
+  font-size:clamp(1.7rem,3.6vw,3rem);line-height:1.3;letter-spacing:-.005em}
+.quote-big em{font-style:italic;color:var(--walnut)}
+.quote-who{margin-top:2.4rem;display:flex;gap:1rem;align-items:center}
+.quote-who i{width:2.4rem;height:1px;background:var(--walnut)}
+.voices-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:1100px;margin:4rem auto 0;
+  border-top:1px solid var(--line);padding-top:2.4rem}
+.voice p{font-size:.95rem;color:color-mix(in srgb,var(--text) 68%,transparent);line-height:1.7}
+.voice .dim{display:block;margin-top:1rem}
+@media(max-width:760px){.voices-row{grid-template-columns:1fr}}
+
+/* ============ AWARDS ============ */
+.awards{background:var(--bone)}
+.award-row{display:grid;grid-template-columns:auto 1fr auto;gap:1.6rem;align-items:baseline;
+  max-width:1100px;margin:0 auto;padding:1.3rem 0;border-top:1px solid var(--line);
+  font-size:.95rem;transition:background .4s}
+.award-row:last-of-type{border-bottom:1px solid var(--line)}
+.award-row:hover{background:rgba(199,154,99,.07)}
+.award-year{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--concrete)}
+.award-name{font-family:var(--serif);font-size:1.15rem;font-weight:300}
+
+/* ============ PROMISE ============ */
+.promise{background:var(--ink);color:var(--bone)}
+.promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.6rem,4vw,3.5rem);
+  max-width:1400px;margin:3.5rem auto 0}
+.pledge{border-top:1px solid var(--line-lt);padding-top:1.6rem}
+.pledge-tol{font-family:var(--mono);font-size:clamp(1.6rem,3.4vw,2.6rem);color:var(--sun);letter-spacing:-.02em}
+.pledge h4{font-family:var(--serif);font-weight:300;font-size:1.3rem;margin:1rem 0 .6rem}
+.pledge p{color:rgba(246,243,236,.58);font-size:.92rem}
+@media(max-width:820px){.promise-grid{grid-template-columns:1fr}}
+
+/* ============ TEAM ============ */
+.team{background:var(--plaster)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;max-width:1400px;margin:3rem auto 0}
+.member .portrait{aspect-ratio:3/4;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:1rem}
+.member .portrait b{font-family:var(--serif);font-weight:300;font-size:2.6rem;color:rgba(246,243,236,.9)}
+.member h5{font-family:var(--serif);font-weight:400;font-size:1.05rem;margin-top:.9rem}
+.member .dim{display:block;margin-top:.2rem}
+@media(max-width:860px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ FAQ ============ */
+.faq{background:var(--bone)}
+.faq-list{max-width:900px;margin:0 auto}
+.q{border-top:1px solid var(--line)}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1.4rem;
+  padding:1.6rem 0;text-align:left;font-family:var(--serif);font-weight:300;font-size:clamp(1.1rem,2.2vw,1.45rem)}
+.q-mark{font-family:var(--mono);font-size:1.1rem;color:var(--walnut);transition:transform .5s var(--ease)}
+.q.open .q-mark{transform:rotate(45deg)}
+.q-body{max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.q-body p{padding:0 0 1.6rem;color:color-mix(in srgb,var(--text) 62%,transparent);font-size:.94rem;max-width:62ch}
+
+/* ============ CONTACT ============ */
+.contact{background:var(--char);color:var(--bone);text-align:left}
+.contact-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:end}
+.contact h2{font-family:var(--serif);font-weight:300;line-height:1.02;font-size:clamp(2.6rem,7vw,6rem);letter-spacing:-.01em}
+.contact h2 em{font-style:italic;color:var(--sun)}
+.contact-side{display:flex;flex-direction:column;gap:1.6rem}
+.contact-side a.big{font-family:var(--serif);font-weight:300;font-size:clamp(1.2rem,2.4vw,1.7rem);
+  border-bottom:1px solid var(--line-lt);padding-bottom:.4rem;width:fit-content;transition:border-color .4s}
+.contact-side a.big:hover{border-color:var(--sun)}
+@media(max-width:860px){.contact-inner{grid-template-columns:1fr}}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--ink);color:var(--bone);padding:4rem clamp(1.2rem,5vw,4rem) 2rem;overflow:hidden}
+.footer-mark{font-family:var(--serif);font-weight:300;font-size:clamp(3.5rem,13vw,12rem);line-height:.95;
+  letter-spacing:-.01em;color:rgba(246,243,236,.94);white-space:nowrap}
+.footer-mark em{font-style:italic;color:var(--sun)}
+.footer-grid{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+  margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line-lt);
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--concrete)}
+/* ============ BUILD STANDARDS (PACKAGES) ============ */
+.standards{background:var(--plaster)}
+.std-list{max-width:1400px;margin:3rem auto 0}
+.pkg{border-top:1px solid var(--line)}
+.pkg:last-child{border-bottom:1px solid var(--line)}
+.pkg-head{width:100%;display:grid;grid-template-columns:auto 1fr auto auto;gap:1.6rem;align-items:baseline;
+  padding:2rem 0;text-align:left;transition:padding-left .5s var(--ease)}
+.pkg-head:hover{padding-left:.8rem}
+.pkg-tier{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--concrete)}
+.pkg-name{font-family:var(--serif);font-weight:300;font-size:clamp(1.5rem,3vw,2.3rem)}
+.pkg-name .tag{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--sun);
+  border:1px solid rgba(199,154,99,.5);padding:.25rem .6rem;border-radius:999px;vertical-align:middle;margin-left:.9rem}
+.pkg-rate{font-family:var(--mono);font-size:clamp(1rem,2vw,1.35rem);letter-spacing:.02em;color:var(--walnut);white-space:nowrap}
+.pkg-rate small{font-size:.6em;color:var(--concrete);letter-spacing:.16em}
+.pkg .q-mark{justify-self:end}
+.pkg-body{max-height:0;overflow:hidden;transition:max-height .8s var(--ease)}
+.pkg-intro{color:color-mix(in srgb,var(--text) 60%,transparent);font-size:.93rem;max-width:60ch;padding-bottom:1.8rem}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-bottom:2.2rem}
+.spec-cell{background:var(--plaster);padding:1.3rem 1.4rem}
+.spec-cell h6{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--walnut);margin-bottom:.6rem;font-weight:500}
+.spec-cell p{font-size:.86rem;line-height:1.6;color:color-mix(in srgb,var(--text) 72%,transparent)}
+.pkg-foot{display:flex;gap:2rem;flex-wrap:wrap;padding-bottom:2.4rem;font-family:var(--mono);
+  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--concrete)}
+.pkg-foot span{display:flex;align-items:center;gap:.5rem}
+.pkg-foot span::before{content:"";width:5px;height:5px;background:var(--sun);border-radius:50%}
+@media(max-width:860px){
+  .pkg-head{grid-template-columns:1fr auto}
+  .pkg-tier{grid-column:1/-1}
+  .spec-grid{grid-template-columns:1fr}}
+
+/* ============ COST ESTIMATE ============ */
+.estimate{background:var(--ink);color:var(--bone)}
+.est-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2.5rem,6vw,6rem);max-width:1400px;margin:3rem auto 0}
+.est-field{margin-bottom:2.4rem}
+.est-label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--concrete);display:block;margin-bottom:.9rem}
+.est-input{width:100%;background:none;border:none;border-bottom:1px solid var(--line-lt);
+  font-family:var(--serif);font-weight:300;font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--bone);
+  padding:.2rem 0 .5rem;outline:none;transition:border-color .4s}
+.est-input:focus{border-color:var(--sun)}
+.est-input::-webkit-outer-spin-button,.est-input::-webkit-inner-spin-button{-webkit-appearance:none}
+.seg{display:flex;flex-wrap:wrap;gap:.6rem}
+.seg button{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  padding:.75rem 1.3rem;border:1px solid var(--line-lt);border-radius:999px;color:rgba(246,243,236,.65);
+  transition:all .4s var(--ease)}
+.seg button:hover{border-color:rgba(246,243,236,.5)}
+.seg button.on{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.est-result{border-left:1px solid var(--line-lt);padding-left:clamp(1.6rem,4vw,4rem);
+  display:flex;flex-direction:column;justify-content:center}
+.est-total{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,6vw,5rem);line-height:1;
+  letter-spacing:-.01em;color:var(--bone)}
+.est-total em{font-style:normal;color:var(--sun)}
+.est-rows{margin-top:2.2rem;display:flex;flex-direction:column;gap:.8rem}
+.est-row{display:flex;align-items:baseline;gap:.8rem;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:rgba(246,243,236,.55)}
+.est-row i{flex:1;border-bottom:1px dotted rgba(246,243,236,.22);transform:translateY(-3px)}
+.est-row b{font-weight:500;color:var(--bone)}
+.est-note{margin-top:2.4rem;font-size:.82rem;color:rgba(246,243,236,.45);max-width:44ch;line-height:1.7}
+@media(max-width:860px){.est-grid{grid-template-columns:1fr}
+  .est-result{border-left:none;border-top:1px solid var(--line-lt);padding:2.4rem 0 0}}
+
+
+/* ============ PACKAGES ============ */
+.packages{background:var(--bone)}
+.pkg-head{max-width:1400px;margin:0 auto 3.5rem;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.pkg-note{max-width:34ch;color:color-mix(in srgb,var(--text) 55%,transparent);font-size:.92rem}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:1400px;margin:0 auto;border:1px solid var(--line)}
+.pkg{padding:clamp(1.6rem,3vw,2.6rem);border-right:1px solid var(--line);position:relative;
+  display:flex;flex-direction:column;gap:1.4rem;transition:background .5s var(--ease)}
+.pkg:last-child{border-right:none}
+.pkg:hover{background:var(--plaster)}
+.pkg-tier{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--concrete);
+  display:flex;justify-content:space-between;align-items:center}
+.pkg-swatch{width:34px;height:34px;border:1px solid var(--line)}
+.pkg h3{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.05}
+.pkg h3 em{font-style:italic;color:var(--walnut)}
+.pkg-price{display:flex;align-items:baseline;gap:.5rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.pkg-price b{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,3.4vw,2.8rem);letter-spacing:-.01em}
+.pkg-price span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--concrete);text-transform:uppercase}
+.pkg-for{font-size:.9rem;color:color-mix(in srgb,var(--text) 60%,transparent);min-height:3em}
+.pkg-hl{list-style:none;display:flex;flex-direction:column;gap:.55rem;font-size:.88rem;color:color-mix(in srgb,var(--text) 75%,transparent)}
+.pkg-hl li{display:flex;gap:.7rem;align-items:baseline}
+.pkg-hl li::before{content:"—";color:var(--walnut);font-family:var(--mono);font-size:.8em}
+.pkg-flag{position:absolute;top:0;right:0;background:var(--char);color:var(--bone);
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;padding:.45rem .8rem;text-transform:uppercase}
+@media(max-width:900px){.pkg-grid{grid-template-columns:1fr}.pkg{border-right:none;border-bottom:1px solid var(--line)}.pkg:last-child{border-bottom:none}}
+
+/* spec ledger */
+.spec-toggle{max-width:1400px;margin:2.5rem auto 0;text-align:center}
+.spec-ledger{max-width:1400px;margin:1.6rem auto 0;overflow-x:auto;
+  max-height:0;opacity:0;transition:max-height .9s var(--ease),opacity .7s var(--ease)}
+.spec-ledger.open{max-height:4000px;opacity:1}
+.spec-table{width:100%;min-width:820px;border-collapse:collapse;font-size:.86rem}
+.spec-table th,.spec-table td{text-align:left;vertical-align:top;padding:1.1rem 1.2rem;border-top:1px solid var(--line)}
+.spec-table th{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--walnut);font-weight:500;white-space:nowrap;width:16%}
+.spec-table thead th{color:var(--text);font-family:var(--serif);font-size:1.05rem;letter-spacing:0;
+  text-transform:none;font-weight:400;border-top:none;padding-top:0}
+.spec-table td{color:color-mix(in srgb,var(--text) 72%,transparent);width:28%;line-height:1.55}
+.spec-table td b{font-weight:600;color:var(--text)}
+
+/* ============ ESTIMATOR ============ */
+.estimate{background:var(--char);color:var(--bone);padding-top:clamp(3rem,6vh,5rem)}
+.est-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2.5rem,6vw,6rem);max-width:1400px;margin:3rem auto 0;align-items:start}
+.est-field{margin-bottom:2.4rem}
+.est-label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--concrete);display:flex;justify-content:space-between;margin-bottom:1rem}
+.est-label output{color:var(--sun)}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:1px;background:rgba(246,243,236,.25);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--bone);border:1px solid var(--sun);cursor:pointer;transition:transform .3s var(--ease)}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.3)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bone);border:1px solid var(--sun);cursor:pointer}
+.est-chips{display:flex;gap:.7rem;flex-wrap:wrap}
+.chip-btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  padding:.75rem 1.3rem;border:1px solid rgba(246,243,236,.25);border-radius:999px;color:rgba(246,243,236,.7);
+  transition:all .4s var(--ease)}
+.chip-btn:hover{border-color:var(--sun)}
+.chip-btn.on{background:#F1EDE4;color:#12100C;border-color:#F1EDE4}
+.est-result{border:1px solid var(--line-lt);padding:clamp(1.8rem,3.5vw,2.8rem);position:relative}
+.est-result::before{content:"ESTIMATE — E.01";position:absolute;top:-.55rem;left:1.4rem;background:var(--char);
+  padding:0 .6rem;font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--concrete)}
+.est-total{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:-.02em;line-height:1;color:var(--bone)}
+.est-total small{font-size:.34em;color:var(--sun);font-style:italic}
+.est-rows{margin-top:1.8rem;display:flex;flex-direction:column}
+.est-row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line-lt);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,243,236,.6)}
+.est-row b{color:var(--bone);font-weight:500}
+.est-fine{margin-top:1.6rem;font-size:.78rem;color:rgba(246,243,236,.42);line-height:1.6}
+@media(max-width:900px){.est-grid{grid-template-columns:1fr}}
+
+
+/* ============ HANGING BULB — theme switch ============ */
+.bulb-toggle{position:fixed;top:0;right:clamp(16px,4vw,44px);z-index:150;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.bulb-swing{display:flex;flex-direction:column;align-items:center;transform-origin:top center;
+  animation:sway 4.5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.bulb-cord{width:1.5px;height:64px;background:color-mix(in srgb,var(--text) 45%,transparent)}
+.bulb-cap{width:12px;height:9px;border:1.5px solid color-mix(in srgb,var(--text) 70%,transparent);
+  border-bottom:none;border-radius:3px 3px 0 0;position:relative}
+.bulb-cap::before,.bulb-cap::after{content:"";position:absolute;left:1px;right:1px;height:1px;
+  background:color-mix(in srgb,var(--text) 45%,transparent)}
+.bulb-cap::before{top:2px}.bulb-cap::after{top:5px}
+.bulb-glass{width:26px;height:26px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--text) 70%,transparent);
+  margin-top:-1px;position:relative;transition:all .5s var(--ease);background:transparent}
+.bulb-fil{position:absolute;left:50%;top:52%;width:10px;height:7px;transform:translate(-50%,-50%);
+  border-bottom:1.5px solid color-mix(in srgb,var(--text) 60%,transparent);border-radius:0 0 8px 8px;
+  transition:border-color .5s}
+.bulb-fil::before,.bulb-fil::after{content:"";position:absolute;bottom:5px;width:1.5px;height:7px;
+  background:color-mix(in srgb,var(--text) 60%,transparent);transition:background .5s}
+.bulb-fil::before{left:0}.bulb-fil::after{right:0}
+[data-theme="dark"] .bulb-glass{background:radial-gradient(circle at 50% 55%,#FFE7B8,var(--sun) 70%);
+  border-color:var(--sun);box-shadow:0 0 22px 4px rgba(199,154,99,.55),0 0 70px 18px rgba(199,154,99,.25)}
+[data-theme="dark"] .bulb-fil{border-color:#7A4E1E}
+[data-theme="dark"] .bulb-fil::before,[data-theme="dark"] .bulb-fil::after{background:#7A4E1E}
+.bulb-hint{margin-top:.55rem;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;
+  color:color-mix(in srgb,var(--text) 45%,transparent);text-transform:uppercase;text-align:center;
+  opacity:0;transition:opacity .4s}
+.bulb-toggle:hover .bulb-hint{opacity:1}
+.bulb-toggle:hover .bulb-swing{animation-duration:1.6s}
+.nav{padding-right:calc(clamp(1.2rem,4vw,3.2rem) + 58px)}
+
+/* ============ BRICKY — building chatbot ============ */
+.bricky{position:fixed;right:clamp(14px,3vw,32px);bottom:clamp(14px,3vh,28px);z-index:180;
+  display:flex;flex-direction:column;align-items:flex-end;font-family:var(--sans)}
+.bricky-bubble{background:var(--plaster);color:var(--text);border:1px solid var(--line);
+  padding:.7rem 1rem;font-size:.82rem;max-width:200px;margin-bottom:.7rem;position:relative;
+  border-radius:12px 12px 2px 12px;box-shadow:0 8px 30px rgba(10,9,6,.18);
+  opacity:0;transform:translateY(8px);transition:all .5s var(--ease)}
+.bricky-bubble.show{opacity:1;transform:translateY(0)}
+.bricky-mascot{width:64px;height:80px;cursor:pointer;position:relative;
+  animation:bob 3.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 10px 16px rgba(10,9,6,.28));transition:transform .4s var(--ease)}
+.bricky-mascot:hover{transform:scale(1.08) rotate(-2deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bricky-mascot svg{width:100%;height:100%;overflow:visible}
+.m-body{fill:var(--plaster);stroke:var(--text);stroke-width:1.6}
+.m-roof{fill:var(--walnut);stroke:var(--text);stroke-width:1.6}
+.m-eye{fill:var(--sun);stroke:var(--text);stroke-width:1.4}
+.m-pupil{fill:var(--text);transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.m-win{fill:color-mix(in srgb,var(--text) 18%,transparent)}
+[data-theme="dark"] .m-win{fill:rgba(199,154,99,.4)}
+.m-door{fill:var(--text)}
+.m-dot{fill:var(--sun);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* chat panel */
+.chat{position:fixed;right:clamp(10px,3vw,32px);bottom:clamp(104px,14vh,120px);z-index:181;
+  width:min(92vw,350px);background:var(--bone);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 30px 80px rgba(10,9,6,.35);overflow:hidden;display:flex;flex-direction:column;
+  opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:all .5s var(--ease)}
+.chat.open{opacity:1;transform:none;pointer-events:auto}
+.chat-head{display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;background:var(--char);color:#F1EDE4}
+.chat-head svg{width:26px;height:32px}
+.chat-head .m-body{fill:#F1EDE4;stroke:#F1EDE4;stroke-width:0}
+.chat-head b{font-family:var(--serif);font-weight:400;font-size:1rem;letter-spacing:.02em}
+.chat-head span{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:rgba(241,237,228,.55);
+  display:block;text-transform:uppercase;margin-top:.1rem}
+.chat-close{margin-left:auto;color:#F1EDE4;font-size:1.2rem;line-height:1;padding:.2rem .4rem;opacity:.7}
+.chat-close:hover{opacity:1}
+.chat-log{padding:1rem;display:flex;flex-direction:column;gap:.6rem;height:330px;overflow-y:auto;
+  scroll-behavior:smooth}
+.msg{max-width:82%;padding:.6rem .85rem;font-size:.84rem;line-height:1.5;
+  animation:msgin .45s var(--ease)}
+@keyframes msgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.bot{background:var(--plaster);border:1px solid var(--line);color:var(--text);
+  border-radius:2px 12px 12px 12px;align-self:flex-start}
+.msg.user{background:var(--char);color:#F1EDE4;border-radius:12px 2px 12px 12px;align-self:flex-end}
+.msg.typing{display:flex;gap:4px;align-items:center;padding:.75rem .9rem}
+.msg.typing i{width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--text) 50%,transparent);
+  animation:tdot 1s infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.chat-chips{display:flex;flex-wrap:wrap;gap:.45rem;align-self:flex-start;animation:msgin .45s var(--ease)}
+.chat-chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid color-mix(in srgb,var(--text) 35%,transparent);border-radius:999px;
+  padding:.5rem .85rem;color:var(--text);transition:all .3s var(--ease)}
+.chat-chip:hover{background:var(--char);color:#F1EDE4;border-color:var(--char)}
+.chat-in{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid var(--line);background:var(--bone)}
+.chat-in input{flex:1;background:var(--plaster);border:1px solid var(--line);border-radius:999px;
+  padding:.6rem 1rem;font:inherit;font-size:.84rem;color:var(--text);outline:none}
+.chat-in input:focus{border-color:var(--walnut)}
+.chat-in input:disabled{opacity:.45}
+.chat-send{width:38px;height:38px;border-radius:50%;background:var(--char);color:#F1EDE4;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease)}
+.chat-send:hover{transform:scale(1.1)}
+.chat-send:disabled{opacity:.45;transform:none}
+@media(max-width:760px){.chat-log{height:min(300px,44vh)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .frame{clip-path:none!important}
+  .reveal-line>span{transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur-dot" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"><span>VIEW</span></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-mark"><span id="loaderMark">JOSH <em>Architecture</em></span></div>
+  <div class="loader-line"><i id="loaderBar"></i></div>
+  <div class="loader-datum">LEVEL <span id="loaderLvl">+0.00</span> M — SETTING OUT</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#top" class="nav-mark magnetic">JOSH <em>A&amp;B</em></a>
+  <div class="nav-links">
+    <a href="#philosophy" class="magnetic">Philosophy</a>
+    <a href="#work" class="magnetic">Work</a>
+    <a href="#packages" class="magnetic">Packages</a>
+    <a href="#estimate" class="magnetic">Estimate</a>
+    <a href="#contact" class="magnetic">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-light" id="heroLight" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-blueprint" aria-hidden="true">
+    <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
+      <!-- ground line -->
+      <path class="bp" d="M20 470 H880"/>
+      <path class="bp" d="M40 470 l-14 14 M90 470 l-14 14 M140 470 l-14 14 M820 470 l-14 14 M868 470 l-14 14"/>
+      <!-- lower volume -->
+      <path class="bp" d="M100 470 V300 H500 V470"/>
+      <path class="bp" d="M100 300 H500 M100 308 H500"/>
+      <!-- glazing bays, lower -->
+      <path class="bp" d="M140 470 V330 H300 V470 M180 330 V470 M220 330 V470 M260 330 V470"/>
+      <path class="bp" d="M340 470 V330 H460 V470 M400 330 V470"/>
+      <!-- upper cantilevered volume -->
+      <path class="bp" d="M180 300 V180 H700 V300"/>
+      <path class="bp" d="M180 180 H700 M180 172 H700"/>
+      <path class="bp" d="M500 300 H700"/>
+      <!-- upper glazing + louvers -->
+      <path class="bp" d="M220 300 V212 H420 V300 M270 212 V300 M320 212 V300 M370 212 V300"/>
+      <path class="bp" d="M460 220 H660 M460 234 H660 M460 248 H660 M460 262 H660 M460 276 H660"/>
+      <!-- slim columns under cantilever -->
+      <path class="bp" d="M560 300 V470 M640 300 V470"/>
+      <!-- roof terrace rail + stair core -->
+      <path class="bp" d="M240 172 V150 H360 V172 M270 150 V172 M300 150 V172 M330 150 V172"/>
+      <path class="bp" d="M700 300 H760 V470 M760 340 H700 M760 380 H700 M760 420 H700"/>
+      <!-- dimension line -->
+      <path class="bp bp-sun" d="M100 120 H700 M100 112 V128 M700 112 V128"/>
+      <text x="360" y="106">SPAN 24.00 M</text>
+      <!-- level markers -->
+      <path class="bp bp-sun" d="M770 300 h26 M783 300 l-7 10 h14 z"/>
+      <text x="806" y="304">+3.20</text>
+      <path class="bp bp-sun" d="M770 180 h26 M783 180 l-7 10 h14 z"/>
+      <text x="806" y="184">+6.40</text>
+      <!-- tree + figure for scale -->
+      <path class="bp" d="M828 470 V420 M828 432 c-26 4 -34 -20 -16 -30 c-2 -18 24 -24 32 -10 c20 -4 22 24 2 28 c4 12 -8 16 -18 12"/>
+      <path class="bp" d="M525 470 v-26 m0 0 c-4 -10 8 -10 4 0 m-4 -2 h-8 m8 0 h8 m-12 28 l4 -10 4 10 M525 436 a4 4 0 1 1 .1 0"/>
+    </svg>
+  </div>
+
+  <div class="hero-arch" aria-hidden="true">
+    <div class="slab slab-a" data-depth="0.12"></div>
+    <div class="slab slab-b" data-depth="0.26"></div>
+    <div class="slab slab-c" data-depth="0.08"></div>
+    <div class="hero-horizon"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow hero-stagger"><span>Josh Architecture &amp; Builders</span><span>·</span><span>Private residences</span><span>·</span><span>Design + Build</span></p>
+    <h1>
+      <span class="reveal-line"><span>Homes that</span></span>
+      <span class="reveal-line"><span>hold <em>the light.</em></span></span>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-sub hero-stagger">Architecture and construction under one roof. Drawn with intent, built to the millimetre, finished by hand.</p>
+      <a class="btn magnetic hero-stagger" href="#work" data-cursor="none"><span>View the work</span></a>
+      <div class="hero-scroll hero-stagger"><i></i> Scroll — Section A–A</div>
+    </div>
+  </div>
+</header>
+
+<!-- PHILOSOPHY -->
+<section class="section philosophy" id="philosophy">
+  <div class="phil-grid">
+    <div class="phil-side">
+      <p class="eyebrow">01 — Philosophy</p>
+      <p class="dim">DATUM ±0.00<br>EVERY WALL BEGINS AS AN IDEA ABOUT LIGHT</p>
+    </div>
+    <p class="phil-statement" id="philText">
+      We believe a house is not measured in square feet, but in <em>mornings</em>.
+      In the way sun crosses a concrete wall at seven. In a stair that asks you to slow down.
+      In rooms that stay silent so your life can speak. We design the architecture —
+      and then we build it ourselves, because a drawing deserves hands that respect it.
+    </p>
+  </div>
+  <div class="phil-facts">
+    <div><div class="fact-num" data-count="14"><span>0</span><sup>YRS</sup></div><p class="fact-label dim">Design–build practice</p></div>
+    <div><div class="fact-num" data-count="47"><span>0</span><sup>+</sup></div><p class="fact-label dim">Residences completed</p></div>
+    <div><div class="fact-num" data-count="3"><span>0</span><sup>MM</sup></div><p class="fact-label dim">Maximum tolerance on site</p></div>
+  </div>
+</section>
+
+<!-- SIGNATURE PROJECTS -->
+<section class="section projects" id="work">
+  <div class="projects-head">
+    <p class="eyebrow">02 — Signature projects</p>
+    <h2 class="h-display">
+      <span class="reveal-line"><span>Built stories,</span></span>
+      <span class="reveal-line"><span>told in <em>stone and shadow.</em></span></span>
+    </h2>
+  </div>
+
+  <article class="project">
+    <div class="frame" data-reveal data-cursor="view">
+      <div class="comp comp-court"><div class="plane"></div><div class="plane"></div></div>
+      <span class="frame-label">Fig. 01 — West elevation, 5 PM</span>
+    </div>
+    <div class="project-meta">
+      <span class="project-idx">P.01</span>
+      <h3>The Travertine Court</h3>
+      <p>A hillside residence arranged around a single sunlit courtyard, where every room borrows its calm from the stone.</p>
+      <div class="project-specs">
+        <div class="spec"><span>Span</span><b><span class="dimcount" data-to="24.00">0.00</span> M</b></div>
+        <div class="spec"><span>Built area</span><b><span class="dimcount" data-to="6400">0</span> SQ FT</b></div>
+        <div class="spec"><span>Completed</span><b>2025</b></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="frame" data-reveal data-cursor="view">
+      <div class="comp comp-shaft"><div class="plane"></div></div>
+      <span class="frame-label">Fig. 02 — Atrium, morning light study</span>
+    </div>
+    <div class="project-meta">
+      <span class="project-idx">P.02</span>
+      <h3>House of the Light Well</h3>
+      <p>A narrow urban plot turned inward — a three-storey shaft of daylight that changes the house hour by hour.</p>
+      <div class="project-specs">
+        <div class="spec"><span>Well height</span><b><span class="dimcount" data-to="11.40">0.00</span> M</b></div>
+        <div class="spec"><span>Plot width</span><b><span class="dimcount" data-to="9.75">0.00</span> M</b></div>
+        <div class="spec"><span>Completed</span><b>2024</b></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="frame" data-reveal data-cursor="view">
+      <div class="comp comp-pool"></div>
+      <span class="frame-label">Fig. 03 — Dusk reflection, south terrace</span>
+    </div>
+    <div class="project-meta">
+      <span class="project-idx">P.03</span>
+      <h3>Villa Meridian</h3>
+      <p>A weekend house that ends in still water — the roofline drawn once, and never interrupted again.</p>
+      <div class="project-specs">
+        <div class="spec"><span>Roof span</span><b><span class="dimcount" data-to="18.20">0.00</span> M</b></div>
+        <div class="spec"><span>Water line</span><b><span class="dimcount" data-to="21.00">0.00</span> M</b></div>
+        <div class="spec"><span>Completed</span><b>2023</b></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- HORIZONTAL EXPLORER -->
+<section class="explorer dark" id="explorer">
+  <div class="explorer-inner">
+    <div class="explorer-head">
+      <p class="eyebrow">03 — Project explorer</p>
+      <h2 class="h-display">Walk the <em>archive.</em></h2>
+    </div>
+    <div class="track-wrap" id="trackWrap">
+      <div class="track" id="track">
+        <div class="panel"><div class="frame" data-cursor="view"><div class="comp comp-louver"></div><span class="frame-label">Walnut louvers — 42 MM pitch</span></div>
+          <div class="panel-info"><h4>The Fin House</h4><span class="dim">2022 · Facade study</span></div></div>
+        <div class="panel"><div class="frame" data-cursor="view"><div class="comp comp-stair"><div class="plane"></div></div><span class="frame-label">Stair of light — riser 165 MM</span></div>
+          <div class="panel-info"><h4>Stairwell Residence</h4><span class="dim">2021 · Interior</span></div></div>
+        <div class="panel"><div class="frame" data-cursor="view"><div class="comp comp-marble"></div><span class="frame-label">Honed marble — book-matched</span></div>
+          <div class="panel-info"><h4>Material Library</h4><span class="dim">Ongoing · Research</span></div></div>
+        <div class="panel"><div class="frame" data-cursor="view"><div class="comp comp-court"><div class="plane"></div><div class="plane"></div></div><span class="frame-label">Courtyard prototype — 1:50</span></div>
+          <div class="panel-info"><h4>Court Studies I–IV</h4><span class="dim">2020 · Typology</span></div></div>
+        <div class="panel"><div class="frame" data-cursor="view"><div class="comp comp-shaft"><div class="plane"></div></div><span class="frame-label">Concrete pour — board-formed</span></div>
+          <div class="panel-info"><h4>The Quiet Tower</h4><span class="dim">2026 · In construction</span></div></div>
+      </div>
+    </div>
+    <div class="explorer-progress"><i id="trackBar"></i></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+  <p class="eyebrow" style="max-width:1400px;margin-left:auto;margin-right:auto">04 — What we do</p>
+  <div class="svc-list">
+    <div class="svc"><div class="svc-chip chip-trav" aria-hidden="true"></div><h3 class="svc-name">Architecture &amp; Design</h3><p class="svc-desc">Concept to construction drawings. Every line placed for a reason you can feel.</p></div>
+    <div class="svc"><div class="svc-chip chip-conc" aria-hidden="true"></div><h3 class="svc-name">Turnkey Construction</h3><p class="svc-desc">Our own crews, our own supervision. The drawing and the wall never disagree.</p></div>
+    <div class="svc"><div class="svc-chip chip-waln" aria-hidden="true"></div><h3 class="svc-name">Interiors &amp; Joinery</h3><p class="svc-desc">Walnut, stone and brass detailed in-house, fitted by the people who drew them.</p></div>
+    <div class="svc"><div class="svc-chip chip-marb" aria-hidden="true"></div><h3 class="svc-name">Renovation &amp; Restoration</h3><p class="svc-desc">Old houses carry memory. We add light without erasing it.</p></div>
+    <div class="svc"><div class="svc-chip chip-char" aria-hidden="true"></div><h3 class="svc-name">Landscape &amp; Courtyards</h3><p class="svc-desc">Gardens designed as rooms — shade, water and silence, composed.</p></div>
+  </div>
+</section>
+
+<!-- BUILD STANDARDS -->
+<section class="section standards" id="standards">
+  <div style="max-width:1400px;margin:0 auto">
+    <p class="eyebrow">05 — Build standards</p>
+    <h2 class="h-display">One house. Three <em>grades of forever.</em></h2>
+    <p style="max-width:52ch;margin-top:1.4rem;color:color-mix(in srgb,var(--text) 60%,transparent);font-size:.95rem">
+      Fixed per-square-foot pricing, GST inclusive, specified to the brand and the millimetre before you sign.
+      Every grade is engineered by the same structural team and checked against the same 425-point protocol.</p>
+  </div>
+  <div class="std-list">
+
+    <div class="pkg q">
+      <button class="pkg-head q-head" aria-expanded="false">
+        <span class="pkg-tier">GRADE I</span>
+        <span class="pkg-name">Essential</span>
+        <span class="pkg-rate">₹2,249 <small>/ SQ FT</small></span>
+        <span class="q-mark">+</span>
+      </button>
+      <div class="pkg-body q-body">
+        <p class="pkg-intro">Honest materials, disciplined engineering. Everything ISI-certified, nothing improvised — the grade we would build for family on a careful budget.</p>
+        <div class="spec-grid">
+          <div class="spec-cell"><h6>Structure</h6><p>RCC framed · M20 design mix · Fe550 steel per our structural drawings · Soil test included</p></div>
+          <div class="spec-cell"><h6>Masonry</h6><p>Chamber brick · 9″ exterior walls · 4″ partitions · River-sand plaster, two coats</p></div>
+          <div class="spec-cell"><h6>Flooring</h6><p>Vitrified tile 2′×2′ up to ₹55/sq ft · Anti-skid for balconies &amp; utility</p></div>
+          <div class="spec-cell"><h6>Bath &amp; CP</h6><p>Parryware up to ₹18,000 per bath · Wall-mounted EWC &amp; basin · CPVC in, PVC out</p></div>
+          <div class="spec-cell"><h6>Doors &amp; Windows</h6><p>Malaysian teak main door 32 mm · Flush room doors, sal frames · 3-track UPVC windows with MS grills</p></div>
+          <div class="spec-cell"><h6>Electrical &amp; Finish</h6><p>Finolex FRLS copper wiring · ISI modular switches · 2-coat putty, primer, Tractor emulsion · 2,000 L triple-layer OH tank</p></div>
+        </div>
+        <div class="pkg-foot"><span>Fixed price at contract</span><span>GST invoice, full value</span><span>Daily photo log</span></div>
+      </div>
+    </div>
+
+    <div class="pkg q">
+      <button class="pkg-head q-head" aria-expanded="false">
+        <span class="pkg-tier">GRADE II</span>
+        <span class="pkg-name">Signature<span class="tag">MOST CHOSEN</span></span>
+        <span class="pkg-rate">₹2,699 <small>/ SQ FT</small></span>
+        <span class="q-mark">+</span>
+      </button>
+      <div class="pkg-body q-body">
+        <p class="pkg-intro">Our house standard — the specification behind most of the residences in this portfolio. Heavier structure, warmer materials, details you touch every day.</p>
+        <div class="spec-grid">
+          <div class="spec-cell"><h6>Structure</h6><p>M25 design mix · Fe550D steel at 1.25× detailing · Dedicated structural engineer sign-off per stage</p></div>
+          <div class="spec-cell"><h6>Masonry</h6><p>Wire-cut brick · 9″ exterior · Weathering course + waterproofed terrace</p></div>
+          <div class="spec-cell"><h6>Flooring</h6><p>4′×2′ vitrified or granite up to ₹120/sq ft · Full-height bath wall tiles, digital vitrified</p></div>
+          <div class="spec-cell"><h6>Bath &amp; CP</h6><p>Jaquar up to ₹28,000 per bath · Concealed wall mixers · Ashirvad / Finolex lines</p></div>
+          <div class="spec-cell"><h6>Doors &amp; Windows</h6><p>Ghana teak entrance 35 mm · Laminated flush internals · UPVC with toughened glass · SS304 + glass balcony rail</p></div>
+          <div class="spec-cell"><h6>Electrical &amp; Finish</h6><p>Legrand modular · AC points all bedrooms + living · Royale interior / Apex exterior emulsion · 3,000 L sensor tank, solar lines</p></div>
+        </div>
+        <div class="pkg-foot"><span>Fixed price at contract</span><span>Dedicated site architect</span><span>425-point QC protocol</span></div>
+      </div>
+    </div>
+
+    <div class="pkg q">
+      <button class="pkg-head q-head" aria-expanded="false">
+        <span class="pkg-tier">GRADE III</span>
+        <span class="pkg-name">Ultra</span>
+        <span class="pkg-rate">₹3,299 <small>/ SQ FT</small></span>
+        <span class="q-mark">+</span>
+      </button>
+      <div class="pkg-body q-body">
+        <p class="pkg-intro">The specification behind The Travertine Court. Stone, timber and glass chosen slab by slab — for homes meant to be photographed and inherited.</p>
+        <div class="spec-grid">
+          <div class="spec-cell"><h6>Structure</h6><p>M25+ mix · 1.5× steel per structural detailing · RCC overhead tank to 6,000 L, waterproofed</p></div>
+          <div class="spec-cell"><h6>Masonry</h6><p>AAC / Porotherm option · 8″ exterior · Lime-plaster finish available</p></div>
+          <div class="spec-cell"><h6>Flooring</h6><p>Italian marble or quartz up to ₹200/sq ft, book-matched · Exterior-grade terrace tile with waterproofing</p></div>
+          <div class="spec-cell"><h6>Bath &amp; CP</h6><p>Kohler up to ₹60,000 per bath · Concealed EWC · Counter-top basins on marble slabs</p></div>
+          <div class="spec-cell"><h6>Doors &amp; Windows</h6><p>8′ Burma / Ghana teak entrance · Veneer internals · Full-height toughened glazing · Frameless glass railings</p></div>
+          <div class="spec-cell"><h6>Electrical &amp; Finish</h6><p>Home-automation-ready wiring · Schneider / Legrand Myrius · Luster &amp; textured finishes · Solar heater integration</p></div>
+        </div>
+        <div class="pkg-foot"><span>Fixed price at contract</span><span>Principal architect on project</span><span>Material selection studio visits</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COST ESTIMATE -->
+<section class="section estimate dark" id="estimate">
+  <div style="max-width:1400px;margin:0 auto">
+    <p class="eyebrow">06 — The estimate</p>
+    <h2 class="h-display">Know your number <em>before we meet.</em></h2>
+  </div>
+  <div class="est-grid">
+    <div>
+      <div class="est-field">
+        <label class="est-label" for="calcArea">Ground floor footprint — sq ft</label>
+        <input class="est-input" id="calcArea" type="number" inputmode="numeric" min="200" max="20000" value="1200">
+      </div>
+      <div class="est-field">
+        <span class="est-label">Floors</span>
+        <div class="seg" id="segFloors">
+          <button class="on" data-v="1">Ground</button>
+          <button data-v="2">G + 1</button>
+          <button data-v="3">G + 2</button>
+          <button data-v="4">G + 3</button>
+        </div>
+      </div>
+      <div class="est-field">
+        <span class="est-label">Build standard</span>
+        <div class="seg" id="segPkg">
+          <button data-v="2249">Essential</button>
+          <button class="on" data-v="2699">Signature</button>
+          <button data-v="3299">Ultra</button>
+        </div>
+      </div>
+    </div>
+    <div class="est-result" aria-live="polite">
+      <div class="est-total">₹ <em id="calcTotal">0.00</em> <span style="font-size:.35em;color:var(--concrete)">CR</span></div>
+      <div class="est-rows">
+        <div class="est-row"><span>Built-up area</span><i></i><b><span id="calcBuilt">0</span> SQ FT</b></div>
+        <div class="est-row"><span>Rate applied</span><i></i><b>₹<span id="calcRate">0</span> / SQ FT</b></div>
+        <div class="est-row"><span>Taxes</span><i></i><b>GST INCLUSIVE</b></div>
+        <div class="est-row"><span>Price validity</span><i></i><b>FIXED AT CONTRACT</b></div>
+      </div>
+      <p class="est-note">Indicative for standard soil and setbacks. Approvals, compound wall, borewell and modular interiors are quoted separately — in writing, before signature.</p>
+      <a class="btn magnetic" href="#contact" style="width:fit-content;margin-top:2rem"><span>Get the exact number</span></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONSTRUCTION PACKAGES -->
+<section class="section packages" id="packages">
+  <div class="pkg-head">
+    <div>
+      <p class="eyebrow">05 — Construction packages</p>
+      <h2 class="h-display">One fixed rate. <em>Every detail in writing.</em></h2>
+    </div>
+    <p class="pkg-note">Turnkey design + build, priced per square foot. GST-inclusive, invoiced properly, and locked at signature — the rate never moves after you sign.</p>
+  </div>
+  <div class="pkg-grid">
+    <article class="pkg">
+      <div class="pkg-tier"><span>TIER I</span><span class="pkg-icon" aria-hidden="true"><svg viewBox="0 0 46 46"><path class="bp" d="M4 40 H42 M8 40 V20 H38 V40 M26 40 V28 H33 V40 M12 25 H21 M12 30 H21"/></svg></span></div>
+      <h3>Classic</h3>
+      <div class="pkg-price"><b>₹2,249</b><span>/ sq ft · incl. GST</span></div>
+      <p class="pkg-for">A disciplined, honest build. Everything engineered, nothing decorative — quality where it matters most.</p>
+      <ul class="pkg-hl">
+        <li>M20 RCC · Fe550D steel · ISI cement</li>
+        <li>Vitrified flooring up to ₹65/sq ft</li>
+        <li>Teak main door · flush room doors</li>
+        <li>Cera / Parryware bathrooms</li>
+        <li>Dedicated site engineer + app tracking</li>
+      </ul>
+    </article>
+    <article class="pkg">
+      <span class="pkg-flag">Most chosen</span>
+      <div class="pkg-tier"><span>TIER II</span><span class="pkg-icon" aria-hidden="true"><svg viewBox="0 0 46 46"><path class="bp" d="M3 41 H43 M8 41 V24 H30 V41 M12 12 H38 V24 M12 24 V12 M38 24 V41 M16 16 H26 M16 20 H26 M33 28 V41 M12 29 H24 M12 34 H24"/></svg></span></div>
+      <h3>Signature</h3>
+      <div class="pkg-price"><b>₹2,699</b><span>/ sq ft · incl. GST</span></div>
+      <p class="pkg-for">Our studio standard. The specification most of our published residences are built to.</p>
+      <ul class="pkg-hl">
+        <li>M25 RCC · 1.5× structural detailing</li>
+        <li>Large-format tile / granite up to ₹120/sq ft</li>
+        <li>Full teak main door · engineered room doors</li>
+        <li>Jaquar bathrooms · concealed fittings</li>
+        <li>Dedicated architect through handover</li>
+      </ul>
+    </article>
+    <article class="pkg">
+      <div class="pkg-tier"><span>TIER III</span><span class="pkg-icon" aria-hidden="true"><svg viewBox="0 0 46 46"><path class="bp" d="M2 42 H44 M7 42 V31 H39 V42 M10 20 H36 V31 M10 31 V20 M15 9 H33 V20 M15 20 V9 M18 12 H29 M13 24 H32 M13 27 H32 M11 35 H23 M28 35 V42 H34 V35 Z"/></svg></span></div>
+      <h3>Reserve</h3>
+      <div class="pkg-price"><b>₹3,349</b><span>/ sq ft · incl. GST</span></div>
+      <p class="pkg-for">For houses meant to be photographed. Stone, walnut and brass, detailed at 1:5 and fitted by hand.</p>
+      <ul class="pkg-hl">
+        <li>M25+ RCC · board-formed concrete options</li>
+        <li>Italian marble / quartz up to ₹250/sq ft</li>
+        <li>Custom walnut joinery &amp; louvers in-house</li>
+        <li>Kohler bathrooms · counter-top stone basins</li>
+        <li>Light-study model before construction</li>
+      </ul>
+    </article>
+  </div>
+  <div class="spec-toggle">
+    <button class="btn btn-dark magnetic" id="specBtn" aria-expanded="false"><span>Compare full specifications</span></button>
+  </div>
+  <div class="spec-ledger" id="specLedger">
+    <table class="spec-table">
+      <thead><tr><th scope="col"></th><th scope="col">Classic — ₹2,249</th><th scope="col">Signature — ₹2,699</th><th scope="col">Reserve — ₹3,349</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Structure</th>
+          <td><b>M20 RCC</b> frame · Fe550D steel · ISI 53-grade cement · 4' basement</td>
+          <td><b>M25 RCC</b> · steel at 1.5× code per our structural drawings · anti-termite treatment</td>
+          <td><b>M25+ RCC</b> · board-formed exposed concrete on request · seismic detailing reviewed twice</td></tr>
+        <tr><th scope="row">Masonry</th>
+          <td>Chamber brick · 9" exterior / 4" partition walls</td>
+          <td>Wire-cut brick or AAC · 9" exterior / 4.5" partition</td>
+          <td>Wire-cut brick + AAC hybrid · acoustic partitions to bedrooms</td></tr>
+        <tr><th scope="row">Flooring</th>
+          <td>4'×2' vitrified up to <b>₹65</b>/sq ft · anti-skid balconies</td>
+          <td>6'×3' GVT / granite up to <b>₹120</b>/sq ft · full-body stair stone</td>
+          <td>Italian marble / quartz up to <b>₹250</b>/sq ft · book-matched on request</td></tr>
+        <tr><th scope="row">Bathrooms</th>
+          <td>Cera / Parryware · up to <b>₹20,000</b> per bath · wall tiles to 7'</td>
+          <td>Jaquar · up to <b>₹40,000</b> per bath · concealed EWC · tiles to ceiling</td>
+          <td>Kohler · up to <b>₹75,000</b> per bath · stone counters · rain shower</td></tr>
+        <tr><th scope="row">Doors &amp; windows</th>
+          <td>Readymade teak main door (to ₹25k) · flush doors · UPVC windows</td>
+          <td>Solid teak main door (to ₹40k) · engineered doors · UPVC with toughened glass</td>
+          <td>Custom walnut/teak entrance · in-house joinery · slim aluminium or teak windows</td></tr>
+        <tr><th scope="row">Electrical</th>
+          <td>Finolex FRLS wiring · GM / equivalent switches · AC points in bedrooms</td>
+          <td>Finolex FRLS · Legrand switches · AC points all rooms · solar-heater lines</td>
+          <td>Legrand / Schneider · warm-dim lighting design included · automation-ready conduits</td></tr>
+        <tr><th scope="row">Painting</th>
+          <td>Tractor Emulsion interiors · Ace exteriors · 2 coats over putty</td>
+          <td>Apcolite / Premium Emulsion · Apex Ultima exteriors</td>
+          <td>Royale / lime-plaster finishes · textured feature walls · exterior stain-grade timber oiled</td></tr>
+        <tr><th scope="row">Water &amp; plumbing</th>
+          <td>CPVC/PVC ISI lines · 1,000 L OH tank</td>
+          <td>Ashirvad / Finolex lines · 2,000 L triple-layer tank · rainwater harvesting</td>
+          <td>RCC OH tank to 6,000 L with waterproofing · pressure pump · softener provision</td></tr>
+        <tr><th scope="row">Assurance</th>
+          <td colspan="3"><b>All tiers:</b> 10-year structural warranty · ±3 mm tolerance audits · 400+ point stage-wise QC · dedicated full-time site engineer · daily photo updates on our client app · fixed price, no escalation clauses · CMDA/DTCP approvals managed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- COST ESTIMATOR -->
+<section class="section estimate dark" id="estimate">
+  <div style="max-width:1400px;margin:0 auto">
+    <p class="eyebrow">06 — Estimate your build</p>
+    <h2 class="h-display">Know your number <em>before we meet.</em></h2>
+  </div>
+  <div class="est-grid">
+    <div>
+      <div class="est-field">
+        <label class="est-label" for="estArea">Built-up area <output id="areaOut">2,400 sq ft</output></label>
+        <input type="range" id="estArea" min="800" max="10000" step="50" value="2400">
+      </div>
+      <div class="est-field">
+        <span class="est-label">Floors</span>
+        <div class="est-chips" id="floorChips">
+          <button class="chip-btn" data-f="1">Ground</button>
+          <button class="chip-btn on" data-f="2">G + 1</button>
+          <button class="chip-btn" data-f="3">G + 2</button>
+          <button class="chip-btn" data-f="4">G + 3</button>
+        </div>
+      </div>
+      <div class="est-field">
+        <span class="est-label">Package</span>
+        <div class="est-chips" id="pkgChips">
+          <button class="chip-btn" data-r="2249">Classic</button>
+          <button class="chip-btn on" data-r="2699">Signature</button>
+          <button class="chip-btn" data-r="3349">Reserve</button>
+        </div>
+      </div>
+    </div>
+    <div class="est-result">
+      <div class="est-total"><span id="estTotal">₹ 64.8</span> <small id="estUnit">Lakh</small></div>
+      <div class="est-rows">
+        <div class="est-row"><span>Rate</span><b id="rowRate">₹2,699 / sq ft</b></div>
+        <div class="est-row"><span>Area × floors</span><b id="rowArea">2,400 sq ft</b></div>
+        <div class="est-row"><span>Design + approvals</span><b>Included</b></div>
+        <div class="est-row"><span>GST</span><b>Included · invoiced</b></div>
+        <div class="est-row"><span>Structural warranty</span><b>10 years</b></div>
+      </div>
+      <p class="est-fine">Indicative turnkey figure for standard soil and access conditions. A fixed contract sum follows one site visit and design finalisation — and that number holds.</p>
+      <a class="btn magnetic" href="#contact" style="margin-top:1.6rem;width:fit-content"><span>Get a fixed quote</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process" id="process">
+  <div style="max-width:1000px;margin:0 auto 3.5rem">
+    <p class="eyebrow">07 — The way we build</p>
+    <h2 class="h-display">From <em>first sketch</em> to final key.</h2>
+  </div>
+  <div class="proc-grid">
+    <div class="proc-datum" aria-hidden="true"><i id="datumFill"></i></div>
+    <div class="step"><span class="step-level">STAGE 01 · WEEKS 1–3</span><h4>Listening</h4><p>Before we draw, we ask. How you wake, where you read, what silence means to you. The brief is written from your life, not a checklist.</p></div>
+    <div class="step"><span class="step-level">STAGE 02 · WEEKS 4–10</span><h4>Concept &amp; light studies</h4><p>Massing models and sun-path studies for every season. You approve the shadows before you approve the walls.</p></div>
+    <div class="step"><span class="step-level">STAGE 03 · WEEKS 11–20</span><h4>Detail engineering</h4><p>Every junction resolved on paper — structure, services, joinery — down to 1:5 details. Surprises belong in gifts, not construction.</p></div>
+    <div class="step"><span class="step-level">STAGE 04 · MONTHS 6–18</span><h4>Construction</h4><p>Our own teams pour, lay and finish. A dedicated site architect checks the work against the drawings weekly, laser in hand.</p></div>
+    <div class="step"><span class="step-level">STAGE 05 · HANDOVER</span><h4>The first evening</h4><p>We hand over at golden hour — so the first thing you see in your house is what we designed it for.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section voices" id="voices">
+  <p class="eyebrow" style="max-width:1100px;margin-left:auto;margin-right:auto">08 — In their words</p>
+  <blockquote class="quote-big" data-quote>
+    “We asked for a house. They gave us a <em>place to become quieter people.</em>
+    Two years in, we still notice the light doing something new.”
+  </blockquote>
+  <div class="quote-who" style="max-width:1100px;margin:2.4rem auto 0"><i></i><span class="dim">Residents, The Travertine Court</span></div>
+  <div class="voices-row">
+    <div class="voice"><p>“The budget we signed on day one was the budget we paid on the last. In this industry, that alone is architecture.”</p><span class="dim">Client — Villa Meridian</span></div>
+    <div class="voice"><p>“Their site engineer rejected a marble slab I couldn’t see a flaw in. That’s when I stopped worrying.”</p><span class="dim">Client — House of the Light Well</span></div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="section awards">
+  <p class="eyebrow" style="max-width:1100px;margin-left:auto;margin-right:auto">09 — Recognition</p>
+  <div class="award-row"><span class="award-year">2025</span><span class="award-name">National Residential Design Award — The Travertine Court</span><span class="dim">Winner</span></div>
+  <div class="award-row"><span class="award-year">2024</span><span class="award-name">Emerging Practice of the Year</span><span class="dim">Shortlist</span></div>
+  <div class="award-row"><span class="award-year">2023</span><span class="award-name">Brick &amp; Concrete Craft Award — Villa Meridian</span><span class="dim">Winner</span></div>
+  <div class="award-row"><span class="award-year">2021</span><span class="award-name">Small House, Big Idea — House of the Light Well</span><span class="dim">Honourable mention</span></div>
+</section>
+
+<!-- QUALITY PROMISE -->
+<section class="section promise dark">
+  <div style="max-width:1400px;margin:0 auto">
+    <p class="eyebrow">10 — The quality promise</p>
+    <h2 class="h-display">Precision is a <em>form of respect.</em></h2>
+  </div>
+  <div class="promise-grid">
+    <div class="pledge"><div class="pledge-tol">±3 MM</div><h4>Tolerance, everywhere</h4><p>Walls, floors and joinery checked by laser at every stage. If it drifts, it comes down.</p></div>
+    <div class="pledge"><div class="pledge-tol">10 YRS</div><h4>Structural warranty</h4><p>In writing, transferable, and backed by the people who actually poured the concrete.</p></div>
+    <div class="pledge"><div class="pledge-tol">1 PRICE</div><h4>No escalation clauses</h4><p>Your contract sum is fixed at signature. Material choices are yours; overruns are ours.</p></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section team">
+  <div style="max-width:1400px;margin:0 auto">
+    <p class="eyebrow">11 — The studio</p>
+    <h2 class="h-display">Drawn and built by <em>the same hands.</em></h2>
+  </div>
+  <div class="team-grid">
+    <div class="member"><div class="portrait comp-court frame" data-reveal><b>JA</b></div><h5>Josh A.</h5><span class="dim">Principal architect</span></div>
+    <div class="member"><div class="portrait comp-shaft frame" data-reveal><b>MR</b></div><h5>Meera R.</h5><span class="dim">Design director</span></div>
+    <div class="member"><div class="portrait comp-louver frame" data-reveal><b>KV</b></div><h5>Karthik V.</h5><span class="dim">Head of construction</span></div>
+    <div class="member"><div class="portrait comp-marble frame" data-reveal><b>SD</b></div><h5>Sana D.</h5><span class="dim">Interiors &amp; joinery</span></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq">
+  <div style="max-width:900px;margin:0 auto 3rem">
+    <p class="eyebrow">12 — Questions</p>
+    <h2 class="h-display">Before we <em>meet.</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="q"><button class="q-head" aria-expanded="false">Do you take on design-only projects?<span class="q-mark">+</span></button>
+      <div class="q-body"><p>Rarely. Our best work happens when the drawing and the site share one team. We make exceptions for exceptional sites.</p></div></div>
+    <div class="q"><button class="q-head" aria-expanded="false">What does a project typically cost?<span class="q-mark">+</span></button>
+      <div class="q-body"><p>Our build standards run from ₹2,249 to ₹3,299 per sq ft of built-up area, GST inclusive, depending on grade. Use the estimator above for a first number; after one site visit we give you the exact one — and that number holds until handover.</p></div></div>
+    <div class="q"><button class="q-head" aria-expanded="false">Is GST included, with a proper invoice?<span class="q-mark">+</span></button>
+      <div class="q-body"><p>Yes. Every quoted rate is GST inclusive, and every stage payment is invoiced against our registered company for the full project value. Your home is a permanent, visible asset — the paper trail behind it should be as solid as the structure.</p></div></div>
+    <div class="q"><button class="q-head" aria-expanded="false">Do you handle plan approvals and soil testing?<span class="q-mark">+</span></button>
+      <div class="q-body"><p>Yes. We manage soil investigation, structural design, and CMDA/DTCP approval documentation end to end. Statutory fees are paid by you directly to the authority, at actuals, with receipts.</p></div></div>
+    <div class="q"><button class="q-head" aria-expanded="false">How long does a house take?<span class="q-mark">+</span></button>
+      <div class="q-body"><p>Twelve to twenty months from first sketch to handover, depending on scale. We publish the schedule at contract and report against it weekly.</p></div></div>
+    <div class="q"><button class="q-head" aria-expanded="false">Can we visit a completed home?<span class="q-mark">+</span></button>
+      <div class="q-body"><p>Yes. Several clients generously open their doors to serious prospective clients. It is the honest way to judge a builder.</p></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="eyebrow">13 — Begin</p>
+      <h2>
+        <span class="reveal-line"><span>Tell us about</span></span>
+        <span class="reveal-line"><span>the <em>light</em> you want</span></span>
+        <span class="reveal-line"><span>to live in.</span></span>
+      </h2>
+    </div>
+    <div class="contact-side">
+      <a class="big magnetic" href="mailto:studio@josharchitecture.in">studio@josharchitecture.in</a>
+      <a class="big magnetic" href="tel:+910000000000">+91 00000 00000</a>
+      <span class="dim">STUDIO — BY APPOINTMENT<br>MON–SAT · 10:00–18:00</span>
+      <a class="btn magnetic" href="mailto:studio@josharchitecture.in" style="width:fit-content;margin-top:1rem"><span>Start a conversation</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-mark">JOSH <em>Architecture</em></div>
+  <div class="footer-grid">
+    <span>© 2026 Josh Architecture &amp; Builders</span>
+    <span>Drawn · Engineered · Built</span>
+    <span>N 10.79° · E 78.70°</span>
+  </div>
+</footer>
+
+
+<!-- BULB THEME SWITCH -->
+<div class="bulb-toggle" id="themeBtn" role="button" tabindex="0" aria-label="Switch light / dark mode">
+  <div class="bulb-swing">
+    <div class="bulb-cord"></div>
+    <div class="bulb-cap"></div>
+    <div class="bulb-glass"><div class="bulb-fil"></div></div>
+  </div>
+  <div class="bulb-hint">Lights</div>
+</div>
+
+<!-- BRICKY CHATBOT -->
+<div class="chat" id="chat" role="dialog" aria-label="Chat with Josh A&B">
+  <div class="chat-head">
+    <svg viewBox="0 0 60 76" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="2" x2="30" y2="10" stroke="currentColor" stroke-width="1.4" class="m-ant" style="stroke:var(--text)"/>
+        <circle cx="30" cy="3" r="2.4" class="m-dot"/>
+        <rect x="6" y="10" width="48" height="7" rx="2.5" class="m-roof"/>
+        <rect x="10" y="17" width="40" height="56" rx="5" class="m-body"/>
+        <g class="m-eyegroup">
+          <rect x="16" y="26" width="10" height="12" rx="2.5" class="m-eye"/>
+          <rect x="34" y="26" width="10" height="12" rx="2.5" class="m-eye"/>
+          <rect x="19.5" y="29" width="3.4" height="5.5" rx="1.6" class="m-pupil"/>
+          <rect x="37.5" y="29" width="3.4" height="5.5" rx="1.6" class="m-pupil"/>
+        </g>
+        <rect x="15" y="46" width="7" height="7" rx="1.5" class="m-win"/>
+        <rect x="26.5" y="46" width="7" height="7" rx="1.5" class="m-win"/>
+        <rect x="38" y="46" width="7" height="7" rx="1.5" class="m-win"/>
+        <path d="M24 73 v-9 a6 6 0 0 1 12 0 v9 z" class="m-door"/>
+      </svg>
+    <div><b>Bricky</b><span>Josh A&amp;B assistant</span></div>
+    <button class="chat-close" id="chatClose" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-log" id="chatLog"></div>
+  <div class="chat-in">
+    <input type="text" id="chatInput" placeholder="Type here…" aria-label="Your message" disabled>
+    <button class="chat-send" id="chatSend" aria-label="Send" disabled>
+      <svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 7 H12 M8 3 l4 4 -4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+</div>
+<div class="bricky" id="bricky">
+  <div class="bricky-bubble" id="brickyBubble">Hey! 👋 Click me to talk!</div>
+  <div class="bricky-mascot" id="brickyMascot" role="button" tabindex="0" aria-label="Open chat">
+    <svg viewBox="0 0 60 76" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="2" x2="30" y2="10" stroke="currentColor" stroke-width="1.4" class="m-ant" style="stroke:var(--text)"/>
+        <circle cx="30" cy="3" r="2.4" class="m-dot"/>
+        <rect x="6" y="10" width="48" height="7" rx="2.5" class="m-roof"/>
+        <rect x="10" y="17" width="40" height="56" rx="5" class="m-body"/>
+        <g class="m-eyegroup">
+          <rect x="16" y="26" width="10" height="12" rx="2.5" class="m-eye"/>
+          <rect x="34" y="26" width="10" height="12" rx="2.5" class="m-eye"/>
+          <rect x="19.5" y="29" width="3.4" height="5.5" rx="1.6" class="m-pupil"/>
+          <rect x="37.5" y="29" width="3.4" height="5.5" rx="1.6" class="m-pupil"/>
+        </g>
+        <rect x="15" y="46" width="7" height="7" rx="1.5" class="m-win"/>
+        <rect x="26.5" y="46" width="7" height="7" rx="1.5" class="m-win"/>
+        <rect x="38" y="46" width="7" height="7" rx="1.5" class="m-win"/>
+        <path d="M24 73 v-9 a6 6 0 0 1 12 0 v9 z" class="m-door"/>
+      </svg>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGsap = typeof gsap !== 'undefined';
+if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- Loader ---------- */
+const loader=document.getElementById('loader'),bar=document.getElementById('loaderBar'),
+      lvl=document.getElementById('loaderLvl'),mark=document.querySelector('.loader-mark span');
+function finishLoad(){
+  if(hasGsap && !reduce){
+    gsap.to(loader,{yPercent:-100,duration:1,ease:'power4.inOut',onComplete:()=>loader.remove()});
+    heroIntro();
+  } else { loader.remove(); document.querySelectorAll('.reveal-line>span').forEach(s=>s.style.transform='none'); }
+}
+if(hasGsap && !reduce){
+  gsap.to(mark,{y:0,duration:1,ease:'power4.out',delay:.1});
+  const o={v:0};
+  gsap.to(o,{v:12.4,duration:1.5,ease:'power2.inOut',delay:.3,
+    onUpdate:()=>{lvl.textContent='+'+o.v.toFixed(2);bar.style.width=(o.v/12.4*100)+'%';},
+    onComplete:finishLoad});
+}else finishLoad();
+
+/* ---------- Hero intro + parallax + light ---------- */
+function heroIntro(){
+  gsap.to('.hero h1 .reveal-line>span',{y:0,duration:1.4,ease:'power4.out',stagger:.12});
+  gsap.from('.hero-stagger',{y:26,opacity:0,duration:1.1,ease:'power3.out',stagger:.08,delay:.35});
+}
+document.querySelectorAll('.hero h1 .reveal-line>span, .contact .reveal-line>span, .projects-head .reveal-line>span')
+  .forEach(s=>{ if(!reduce) s.style.transform='translateY(110%)'; });
+
+const hero=document.querySelector('.hero'),light=document.getElementById('heroLight');
+if(!reduce){
+  hero.addEventListener('mousemove',e=>{
+    const r=hero.getBoundingClientRect();
+    light.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    light.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    document.querySelectorAll('.slab').forEach(s=>{
+      const d=+s.dataset.depth, x=(e.clientX/innerWidth-.5)*d*80, y=(e.clientY/innerHeight-.5)*d*50;
+      if(hasGsap) gsap.to(s,{x,y,duration:1.2,ease:'power3.out'});
+    });
+  });
+  if(hasGsap) gsap.to('.hero-content',{yPercent:14,opacity:.35,ease:'none',
+    scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+}
+
+/* ---------- Section reveal-lines on scroll ---------- */
+if(hasGsap && !reduce){
+  document.querySelectorAll('.projects-head, .contact-inner').forEach(el=>{
+    gsap.to(el.querySelectorAll('.reveal-line>span'),{y:0,duration:1.3,ease:'power4.out',stagger:.1,
+      scrollTrigger:{trigger:el,start:'top 78%'}});
+  });
+}
+
+/* ---------- Image mask reveals ---------- */
+if(hasGsap && !reduce){
+  document.querySelectorAll('[data-reveal]').forEach(f=>{
+    gsap.to(f,{clipPath:'inset(0 0 0% 0)',duration:1.5,ease:'power4.inOut',
+      scrollTrigger:{trigger:f,start:'top 82%'}});
+    const c=f.querySelector('.comp');
+    if(c) gsap.fromTo(c,{scale:1.18},{scale:1,duration:1.8,ease:'power3.out',
+      scrollTrigger:{trigger:f,start:'top 82%'}});
+  });
+}else document.querySelectorAll('[data-reveal]').forEach(f=>f.style.clipPath='none');
+
+/* ---------- Dimension counters ---------- */
+function count(el,to,dec){
+  const o={v:0};
+  gsap.to(o,{v:to,duration:1.6,ease:'power2.out',
+    onUpdate:()=>el.textContent=dec?o.v.toFixed(2):Math.round(o.v).toLocaleString()});
+}
+if(hasGsap && !reduce){
+  document.querySelectorAll('.dimcount').forEach(el=>{
+    const to=parseFloat(el.dataset.to),dec=el.dataset.to.includes('.');
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:()=>count(el,to,dec)});
+  });
+  document.querySelectorAll('.fact-num').forEach(el=>{
+    const span=el.querySelector('span');
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,
+      onEnter:()=>count(span,+el.dataset.count,false)});
+  });
+}else{
+  document.querySelectorAll('.dimcount').forEach(el=>el.textContent=el.dataset.to);
+  document.querySelectorAll('.fact-num span').forEach(s=>s.textContent=s.closest('.fact-num').dataset.count);
+}
+
+/* ---------- Philosophy word-by-word light-up ---------- */
+const phil=document.getElementById('philText');
+if(phil){
+  phil.innerHTML=phil.innerHTML.split(/(\s+)/).map(w=>
+    /\S/.test(w)&&!w.includes('<')?'<span class="dimword">'+w+'</span>':w).join('');
+  const words=phil.querySelectorAll('.dimword');
+  if(hasGsap && !reduce){
+    ScrollTrigger.create({trigger:phil,start:'top 75%',end:'bottom 55%',
+      onUpdate:st=>{const n=Math.floor(st.progress*words.length);
+        words.forEach((w,i)=>w.classList.toggle('lit',i<=n));}});
+  }else words.forEach(w=>w.classList.add('lit'));
+}
+
+/* ---------- Horizontal explorer ---------- */
+if(hasGsap && !reduce){
+  const track=document.getElementById('track'),wrap=document.getElementById('trackWrap'),tbar=document.getElementById('trackBar');
+  const dist=()=>track.scrollWidth-innerWidth;
+  gsap.to(track,{x:()=>-dist(),ease:'none',
+    scrollTrigger:{trigger:wrap,start:'top 12%',end:()=>'+='+dist(),scrub:1,pin:true,invalidateOnRefresh:true,
+      onUpdate:st=>tbar.style.width=(st.progress*100)+'%'}});
+}
+
+/* ---------- Process datum fill ---------- */
+if(hasGsap && !reduce){
+  gsap.to('#datumFill',{height:'100%',ease:'none',
+    scrollTrigger:{trigger:'.proc-grid',start:'top 70%',end:'bottom 60%',scrub:true}});
+}else{const d=document.getElementById('datumFill'); if(d) d.style.height='100%';}
+
+
+/* ---------- Theme toggle ---------- */
+const themeBtn=document.getElementById('themeBtn');
+if(themeBtn){themeBtn.addEventListener('click',()=>{
+  const r=document.documentElement;
+  r.dataset.theme = r.dataset.theme==='dark' ? '' : 'dark';
+});}
+
+/* ---------- Blueprint self-drawing ---------- */
+const bps=document.querySelectorAll('.hero-blueprint .bp');
+if(bps.length && hasGsap && !reduce){
+  bps.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});
+  gsap.to(bps,{strokeDashoffset:0,duration:2.2,ease:'power2.inOut',stagger:.07,delay:1.7});
+  gsap.from('.hero-blueprint text',{opacity:0,duration:1,delay:3.4,stagger:.15});
+  gsap.to('.hero-blueprint',{yPercent:-8,ease:'none',
+    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+}
+
+/* ---------- Spec ledger toggle ---------- */
+const specBtn=document.getElementById('specBtn'),ledger=document.getElementById('specLedger');
+if(specBtn){specBtn.addEventListener('click',()=>{
+  const open=ledger.classList.toggle('open');
+  specBtn.setAttribute('aria-expanded',open);
+  specBtn.querySelector('span').textContent=open?'Hide specifications':'Compare full specifications';
+});}
+
+/* ---------- Cost estimator ---------- */
+const area=document.getElementById('estArea');
+if(area){
+  const areaOut=document.getElementById('areaOut'),tot=document.getElementById('estTotal'),
+        unit=document.getElementById('estUnit'),rowRate=document.getElementById('rowRate'),
+        rowArea=document.getElementById('rowArea');
+  let floors=2,rate=2699,shown=0;
+  function fmtINR(n){return n.toLocaleString('en-IN');}
+  function calc(){
+    const sqft=+area.value*floors, val=sqft*rate;
+    areaOut.textContent=fmtINR(+area.value)+' sq ft / floor';
+    rowRate.textContent='₹'+fmtINR(rate)+' / sq ft';
+    rowArea.textContent=fmtINR(sqft)+' sq ft total';
+    const cr=val>=1e7, target=cr?val/1e7:val/1e5;
+    unit.textContent=cr?'Crore':'Lakh';
+    if(hasGsap && !reduce){
+      const o={v:shown};
+      gsap.to(o,{v:target,duration:.7,ease:'power3.out',
+        onUpdate:()=>tot.textContent='₹ '+o.v.toFixed(cr?2:1)});
+      shown=target;
+    }else tot.textContent='₹ '+target.toFixed(cr?2:1);
+  }
+  area.addEventListener('input',calc);
+  document.querySelectorAll('#floorChips .chip-btn').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#floorChips .chip-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');floors=+b.dataset.f;calc();}));
+  document.querySelectorAll('#pkgChips .chip-btn').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#pkgChips .chip-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');rate=+b.dataset.r;calc();}));
+  calc();
+}
+
+/* ---------- FAQ ---------- */
+document.querySelectorAll('.q-head').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const q=btn.parentElement,body=q.querySelector('.q-body'),open=q.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open);
+    body.style.maxHeight=open?body.scrollHeight+'px':'0';
+  });
+});
+
+/* ---------- Custom cursor + magnetic ---------- */
+const dot=document.querySelector('.cur-dot'),ring=document.querySelector('.cur-ring');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;
+  dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;
+  const el=document.elementFromPoint(mx,my);
+  const dark=el&&el.closest('.dark,.hero,.footer,.contact,.promise,.explorer,.loader');
+  dot.classList.toggle('is-dark',!!dark); ring.classList.toggle('is-dark',!!dark&&!ring.classList.contains('is-view'));
+});
+(function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;
+  ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();
+document.querySelectorAll('[data-cursor="view"]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('is-view'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('is-view'));
+});
+document.querySelectorAll('.magnetic').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    if(reduce||!hasGsap)return;
+    const r=el.getBoundingClientRect();
+    gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.3,duration:.5,ease:'power3.out'});
+  });
+  el.addEventListener('mouseleave',()=>{ if(hasGsap) gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,.5)'}); });
+});
+})();
+</script>
+<script>
+(function(){
+const area=document.getElementById('calcArea');
+if(!area) return;
+const segF=document.getElementById('segFloors'),segP=document.getElementById('segPkg');
+const elTotal=document.getElementById('calcTotal'),elBuilt=document.getElementById('calcBuilt'),elRate=document.getElementById('calcRate');
+let floors=1,rate=2699,shownCr=0;
+const hasGsap=typeof gsap!=='undefined';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fmtIN(n){return Math.round(n).toLocaleString('en-IN')}
+function calc(){
+  const a=Math.max(0,parseFloat(area.value)||0),built=a*floors,total=built*rate,cr=total/1e7;
+  elBuilt.textContent=fmtIN(built);
+  elRate.textContent=fmtIN(rate);
+  if(hasGsap&&!reduce){
+    const o={v:shownCr};
+    gsap.to(o,{v:cr,duration:.9,ease:'power3.out',overwrite:true,
+      onUpdate:()=>elTotal.textContent=o.v.toFixed(2)});
+  }else elTotal.textContent=cr.toFixed(2);
+  shownCr=cr;
+}
+function wire(seg,cb){
+  seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');cb(+b.dataset.v);calc();
+  }));
+}
+wire(segF,v=>floors=v);
+wire(segP,v=>rate=v);
+area.addEventListener('input',calc);
+calc();
+
+/* ---------- Bulb pull animation ---------- */
+if(themeBtn && hasGsap){
+  themeBtn.addEventListener('click',()=>{
+    gsap.fromTo('.bulb-swing',{y:0},{y:9,duration:.16,yoyo:true,repeat:1,ease:'power2.out'});
+  });
+  themeBtn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();themeBtn.click();}});
+}
+
+/* ---------- Bricky chatbot ---------- */
+(function(){
+  const chat=document.getElementById('chat'),log=document.getElementById('chatLog'),
+        input=document.getElementById('chatInput'),send=document.getElementById('chatSend'),
+        mascot=document.getElementById('brickyMascot'),bubble=document.getElementById('brickyBubble');
+  if(!chat) return;
+  const hints=['Hey! 👋 Click me to talk!','Curious what your home would cost?','I\'m Bricky — ask me anything!','Let\'s plan your dream build 🏠'];
+  let hi=0, opened=false;
+  setTimeout(()=>bubble.classList.add('show'),2500);
+  setInterval(()=>{ if(opened) return;
+    bubble.classList.remove('show');
+    setTimeout(()=>{hi=(hi+1)%hints.length;bubble.textContent=hints[hi];bubble.classList.add('show');},500);
+  },6000);
+
+  const state={step:0,name:'',need:'',note:'',phone:''};
+  function scroll(){log.scrollTop=log.scrollHeight;}
+  function typing(){
+    const t=document.createElement('div');t.className='msg bot typing';t.innerHTML='<i></i><i></i><i></i>';
+    log.appendChild(t);scroll();return t;
+  }
+  function bot(text,delay=900){
+    return new Promise(res=>{
+      const t=typing();
+      setTimeout(()=>{t.remove();
+        const m=document.createElement('div');m.className='msg bot';m.innerHTML=text;
+        log.appendChild(m);scroll();
+        if(hasGsap&&!reduce)gsap.fromTo(mascot,{scale:1},{scale:1.12,duration:.18,yoyo:true,repeat:1});
+        res();},delay);
+    });
+  }
+  function user(text){
+    const m=document.createElement('div');m.className='msg user';m.textContent=text;
+    log.appendChild(m);scroll();
+  }
+  function chips(opts,cb){
+    const w=document.createElement('div');w.className='chat-chips';
+    opts.forEach(o=>{const b=document.createElement('button');b.className='chat-chip';b.textContent=o;
+      b.addEventListener('click',()=>{w.remove();user(o);cb(o);});w.appendChild(b);});
+    log.appendChild(w);scroll();
+  }
+  function ask(placeholder){input.disabled=false;send.disabled=false;input.placeholder=placeholder;input.focus();}
+  function lock(){input.disabled=true;send.disabled=true;input.value='';}
+
+  async function flow(){
+    if(state.step===0){
+      await bot('Hello there! I\'m <b>Bricky</b> 🏢 — the little building that talks for Josh Architecture &amp; Builders.');
+      await bot('Before anything — what\'s your <b>name</b>?');
+      state.step=1; ask('Your name…');
+    }
+  }
+  async function handle(val){
+    lock();
+    if(state.step===1){
+      state.name=val; user(val);
+      await bot('Lovely to meet you, <b>'+val+'</b>! 🤝');
+      await bot('What brings you here today?');
+      state.step=2;
+      chips(['New construction','Renovation','Cost estimate','Just a question'],async o=>{
+        state.need=o;
+        if(o==='Cost estimate') await bot('Great — you can also play with our live <b>estimator</b> right on this page. But tell me a bit more 👇');
+        await bot('Any details or questions you\'d like to share? Plot size, location, ideas — anything.');
+        state.step=3; ask('Type here… (or skip)');
+        chips(['Skip'],async ()=>{ if(state.step!==3) return; state.step=3.5; lock();
+          document.querySelectorAll('.chat-chips').forEach(c=>c.remove());
+          await askPhone();});
+      });
+    }
+    else if(state.step===3){
+      state.note=val; user(val); state.step=3.5;
+      document.querySelectorAll('.chat-chips').forEach(c=>c.remove());
+      await bot('Noted! ✍️');
+      await askPhone();
+    }
+    else if(state.step===4){
+      const digits=(val.match(/\d/g)||[]).length;
+      if(digits<10){user(val);await bot('Hmm, that doesn\'t look complete — could you share a <b>10-digit</b> number? 📞');ask('Phone number…');return;}
+      state.phone=val; user(val);
+      state.step=5;
+      await bot('Perfect, <b>'+state.name+'</b>! ✅');
+      await bot('Our team will reach out to you within <b>24 hours</b> about your <b>'+state.need.toLowerCase()+'</b>. Meanwhile, wander through our work above — the lights are on either way 💡');
+      input.placeholder='Chat complete — we\'ll call you!';
+    }
+  }
+  async function askPhone(){
+    await bot('And lastly — your <b>phone number</b>, so our team can reach you?');
+    state.step=4; ask('Phone number…');
+  }
+  function submit(){const v=input.value.trim();if(!v)return;input.value='';handle(v);}
+  send.addEventListener('click',submit);
+  input.addEventListener('keydown',e=>{if(e.key==='Enter')submit();});
+
+  function openChat(){
+    opened=true;bubble.classList.remove('show');chat.classList.add('open');
+    if(!log.children.length)flow();
+  }
+  mascot.addEventListener('click',openChat);
+  mascot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChat();}});
+  document.getElementById('chatClose').addEventListener('click',()=>{opened=false;chat.classList.remove('open');});
+})();
+})();
+</script>
+</body>
+</html>
